@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахназ 25 Жас — Ерекше Шақыру Билеті</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-light: #fffaf0;
+            --rose-gold: #d4a373;
+            --pink-accent: #e8a598;
+            --pink-soft: #fde2e4;
+            --text-dark: #3a2e2b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fffaf3 0%, #fde2e4 50%, #f0efeb 100%);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Light Elegant Glassmorphism Card */
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(228, 175, 163, 0.4);
+            box-shadow: 0 15px 35px rgba(212, 163, 115, 0.15), 
+                        0 5px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .gold-border-glow {
+            border: 1.5px solid #e0a96d;
+            box-shadow: 0 0 20px rgba(224, 169, 109, 0.3);
+        }
+
+        /* Morphing Frame for Cover */
+        .morph-shape-light {
+            width: 290px;
+            height: 290px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(253, 226, 228, 0.8));
+            border: 2px solid #e8a598;
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+            animation: morphing 9s ease-in-out infinite, pulseGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+            33% { border-radius: 70% 30% 46% 54% / 30% 60% 40% 70%; }
+            66% { border-radius: 30% 70% 52% 48% / 60% 35% 65% 40%; }
+            100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(232, 165, 152, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 15px 45px rgba(232, 165, 152, 0.5);
+                transform: scale(1.02);
+            }
+        }
+
+        /* Background Particle Canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Smooth Gold Shimmer Gradient */
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #b8860b 0%, #d4a373 50%, #8b5a2b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative p-3 sm:p-6">
+
+    <!-- Interactive Canvas Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Music Toggle Floating Button -->
+    <button id="musicBtn" onclick="toggleAudio()" class="fixed top-5 right-5 z-50 bg-white/80 border border-amber-300/60 text-amber-900 p-3 rounded-full backdrop-blur-md hover:scale-110 active:scale-95 transition-all shadow-md flex items-center gap-2 text-xs font-semibold">
+        <span id="musicIcon">🎵</span> <span id="musicText">Әуенді қосу</span>
+    </button>
+
+    <!-- MAIN CARD CONTAINER -->
+    <main class="relative z-10 w-full max-w-md mx-auto my-auto">
+
+        <!-- ================= 1. INTRO / COVER SCREEN ================= -->
+        <div id="coverScreen" class="flex flex-col items-center justify-center text-center cursor-pointer py-6 transition-all duration-700">
+            
+            <p class="text-rose-800/70 tracking-[0.25em] uppercase text-xs mb-6 font-semibold animate-pulse">
+                ✦ Шақыру ✦
+            </p>
+
+            <!-- Light Morphing Decorative Container -->
+            <div onclick="openInvitation()" class="morph-shape-light flex flex-col items-center justify-center p-6 text-center select-none group transition-transform duration-300 hover:scale-105 active:scale-95 relative shadow-xl">
+                
+                <span class="font-cursive text-5xl text-rose-500 mb-1">Shahnaz</span>
+                
+                <h1 class="font-serif-title text-3xl font-bold tracking-wide text-amber-950 leading-tight">
+                    25 ЖАС
+                </h1>
+                
+                <div class="my-3 px-4 py-1 rounded-full bg-rose-100/80 border border-rose-300/50">
+                    <span class="text-xs font-bold text-rose-700 tracking-wider">Туған күн</span>
+                </div>
+
+                <p class="text-[11px] text-amber-900/70 font-medium tracking-widest uppercase">
+                    30.07.2026 • 19:00
+                </p>
+            </div>
+
+            <!-- Open Invitation Button -->
+            <button onclick="openInvitation()" class="mt-8 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-rose-400 text-white font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl animate-bounce flex items-center gap-2 border border-white/60">
+                <span>✨ Шақыруды ашу</span>
+            </button>
+            
+            <p class="text-xs text-rose-800/60 mt-3 font-light">
+                (Түймені немесе шеңберді басыңыз)
+            </p>
+        </div>
+
+        <!-- ================= 2. MAIN INVITATION CARD ================= -->
+        <div id="invitationCard" class="hidden glass-card-light rounded-3xl p-6 sm:p-8 text-center transition-all duration-1000 opacity-0 transform translate-y-8 shadow-2xl">
+            
+            <!-- 1. HEADER (БӘРІНЕН БҰРЫН ЕҢ БАСЫНДА) -->
+            <div class="mb-4">
+                <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-rose-500 mb-2">
+                    ✨ Туған күн ✨
+                </p>
+                <h1 class="font-cursive text-5xl sm:text-6xl gold-text-gradient py-1 drop-shadow-sm">
+                    Шахназ 25 жас
+                </h1>
+            </div>
+
+            <div class="w-24 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-6"></div>
+
+            <!-- 2. HEARTFELT MESSAGE TEXT -->
+            <div class="p-5 rounded-2xl bg-white/70 border border-rose-200/60 shadow-sm mb-7">
+                <p class="font-serif-title text-lg sm:text-xl text-stone-800 leading-relaxed font-semibold italic">
+                    «Құрметті жаныма жақын достарым әрі әріптестерім, сендерді туған күніме орай жайылатын ақ дастарханымда күтемін!»
+                </p>
+            </div>
+
+            <!-- 3. DATE & COUNTDOWN TIMER -->
+            <div class="mb-8">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/80 border border-amber-300/50 text-amber-900 text-xs font-bold mb-4">
+                    <span>🗓️</span> <span>30.07.2026 жыл, 19:00</span>
+                </div>
+
+                <p class="text-[11px] font-bold uppercase tracking-widest text-stone-500 mb-3">
+                    ⏳ Туған күнге дейін қалды:
+                </p>
+                
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="p-3 rounded-2xl bg-white/90 border border-rose-200 shadow-sm">
+                        <span id="days" class="block font-serif-title text-2xl font-bold text-rose-600">00</span>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-stone-500">Күн</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/90 border border-rose-200 shadow-sm">
+                        <span id="hours" class="block font-serif-title text-2xl font-bold text-rose-600">00</span>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-stone-500">Сағат</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/90 border border-rose-200 shadow-sm">
+                        <span id="minutes" class="block font-serif-title text-2xl font-bold text-rose-600">00</span>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-stone-500">Минут</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/90 border border-rose-200 shadow-sm">
+                        <span id="seconds" class="block font-serif-title text-2xl font-bold text-amber-600">00</span>
+                        <span class="text-[10px] uppercase font-bold tracking-wider text-stone-500">Секунд</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. LOCATION & DRESS CODE DETAILS -->
+            <div class="space-y-4 text-left mb-7">
+                
+                <!-- Location -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/80 border border-rose-200/70 shadow-sm">
+                    <div class="p-3 rounded-xl bg-rose-100 text-rose-600 text-xl">
+                        📍
+                    </div>
+                    <div class="flex-1">
+                        <span class="block text-xs uppercase font-bold tracking-wider text-rose-700">Мекен-жайы</span>
+                        <span class="text-sm font-bold text-stone-800">Ащыбұлақ 314</span>
+                        <span class="block text-xs text-stone-500 mt-0.5">Алматы облысы / Ащыбұлақ ауылы</span>
+                    </div>
+                </div>
+
+                <!-- Maps Links Buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="https://2gis.kz/search/%D0%90%D1%89%D1%8B%D0%B1%D1%B3%D0%BB%D0%B0%D2%A3%20314" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                        <span>🟢 2GIS Карта</span>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Ащыбұлақ+314" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-800 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                        <span>🗺️ Google Maps</span>
+                    </a>
+                </div>
+
+                <!-- Dress Code -->
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/80 border border-rose-200/70 shadow-sm">
+                    <div class="p-3 rounded-xl bg-rose-100 text-rose-600 text-xl">
+                        👗
+                    </div>
+                    <div>
+                        <span class="block text-xs uppercase font-bold tracking-wider text-rose-700">Дресс-код</span>
+                        <span class="text-xs sm:text-sm font-semibold text-stone-800">Әдемі көңіл-күй мен өзіңізге ұнайтын сәнді образ ✨</span>
+                        <div class="flex gap-2 mt-2">
+                            <span class="px-2.5 py-1 rounded-full bg-rose-100 text-[10px] font-bold text-rose-800 border border-rose-200">Pink Chic</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-[10px] font-bold text-amber-900 border border-amber-200">Cocktail / Smart</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 5. RSVP FORM (WHATSAPP INTEGRATION) -->
+            <div class="p-5 rounded-2xl bg-white/90 border border-rose-300/80 text-left mb-6 shadow-md">
+                <h3 class="font-serif-title text-xl font-bold text-stone-800 mb-1 text-center">
+                    💌 Кері байланыс
+                </h3>
+                <p class="text-xs text-stone-500 mb-4 text-center">
+                    Тойға қатысатыныңызды растаңыз:
+                </p>
+
+                <form id="rsvpForm" onsubmit="submitRSVP(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1">Аты-жөніңіз:</label>
+                        <input type="text" id="guestName" required placeholder="Мысалы: Асылжан..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-rose-200 text-stone-800 placeholder-stone-400 text-xs focus:outline-none focus:border-rose-400 transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1">Жауабыңыз:</label>
+                        <select id="attendanceStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-rose-200 text-stone-800 text-xs focus:outline-none focus:border-rose-400 transition-all">
+                            <option value="Миндетті түрде келемін! 🎉">Иә, міндетті түрде келемін! 🎉</option>
+        
+                            <option value="Өкінішке орай келе алмаймын 💔">Өкінішке орай келе алмаймын 💔</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 mt-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold uppercase tracking-wider shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>💬 WhatsApp арқылы жауап беру</span>
+                    </button>
+                </form>
+
+                <div id="rsvpSuccess" class="hidden text-center py-4 text-emerald-700 text-xs font-bold">
+                    ✨ Рахмет! Жауабыңыз WhatsApp-қа жіберілді! ❤️
+                </div>
+            </div>
+
+            <!-- Footer Message -->
+            <p class="text-xs text-rose-800/70 font-medium">
+                Шахназ сені асыға күтеді! ✨
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- 1. COUNTDOWN TIMER TO 30.07.2026, 19:00 ---
+        const targetDate = new Date('July 30, 2026 19:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+                document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+                document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+            } else {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- 2. OPEN INVITATION & CONFETTI CELEBRATION ---
+        function openInvitation() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#e8a598', '#d4a373', '#ffffff', '#fde2e4']
+                });
+            }
+
+            playChimeSound();
+
+            const cover = document.getElementById('coverScreen');
+            const card = document.getElementById('invitationCard');
+
+            cover.style.opacity = '0';
+            cover.style.transform = 'scale(0.88)';
+            
+            setTimeout(() => {
+                cover.style.display = 'none';
+                card.classList.remove('hidden');
+                setTimeout(() => {
+                    card.classList.remove('opacity-0', 'translate-y-8');
+                    card.classList.add('opacity-100', 'translate-y-0');
+                }, 50);
+            }, 500);
+        }
+
+        // --- 3. RSVP FORM TO WHATSAPP ---
+        function submitRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const status = document.getElementById('attendanceStatus').value;
+
+            const textMessage = encodeURIComponent(`Сәлеметсіз бе, Шахназ! 🌸\n\nМенің аты-жөнім: ${name}\nШақыру бойынша жауабым: ${status}\n\n25 жас мерейтойыңыз құтты болсын! ✨`);
+            const whatsappUrl = `https://wa.me/?text=${textMessage}`;
+
+            document.getElementById('rsvpForm').style.display = 'none';
+            document.getElementById('rsvpSuccess').classList.remove('hidden');
+
+            confetti({
+                particleCount: 80,
+                spread: 60,
+                origin: { y: 0.7 },
+                colors: ['#e8a598', '#d4a373', '#ffffff']
+            });
+
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 800);
+        }
+
+        // --- 4. AUDIO SYNTHESIZER (SOFT AMBIENT & CHIME) ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicInterval = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playChimeSound() {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    gain.gain.setValueAtTime(0, now + idx * 0.1);
+                    gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.1 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.8);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.9);
+                });
+            } catch(e) {}
+        }
+
+        function toggleAudio() {
+            initAudio();
+            const btnText = document.getElementById('musicText');
+            const btnIcon = document.getElementById('musicIcon');
+
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                btnText.innerText = "Әуен ойнауда";
+                btnIcon.innerText = "🎶";
+                playSoftMelodyLoop();
+            } else {
+                isMusicPlaying = false;
+                btnText.innerText = "Әуенді қосу";
+                btnIcon.innerText = "🎵";
+                if (musicInterval) clearInterval(musicInterval);
+            }
+        }
+
+        function playSoftMelodyLoop() {
+            const scale = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+            let noteIdx = 0;
+
+            const playNote = () => {
+                if (!isMusicPlaying || !audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const freq = scale[noteIdx % scale.length];
+                noteIdx++;
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.5);
+            };
+
+            playNote();
+            musicInterval = setInterval(playNote, 650);
+        }
+
+        // --- 5. LIGHT FLOATING CANVAS PARTICLES ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 50;
+                this.radius = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 0.6 + 0.2;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.color = Math.random() > 0.4 ? '#e8a598' : '#d4a373';
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        for (let i = 0; i < 35; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
